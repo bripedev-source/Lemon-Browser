@@ -28,6 +28,7 @@
 
 const { ipcRenderer } = require('electron');
 const path = require('path');
+const { hexToRgb: sharedHexToRgb } = require('./utils');
 
 /** User Agent para simular navegador de escritorio */
 const DESKTOP_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36";
@@ -343,13 +344,7 @@ ipcRenderer.on('request-initial-adblock', () => {
 });
 
 function hexToRgb(hex) {
-    if (!hex) return { r: 100, g: 150, b: 255 };
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result ? {
-        r: parseInt(result[1], 16),
-        g: parseInt(result[2], 16),
-        b: parseInt(result[3], 16)
-    } : { r: 100, g: 150, b: 255 }; // Default blue
+    return sharedHexToRgb(hex) || { r: 100, g: 150, b: 255 }; // Default blue
 }
 
 // Function to apply accent color

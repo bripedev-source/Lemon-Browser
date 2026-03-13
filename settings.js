@@ -11,6 +11,7 @@
 
 document.addEventListener('DOMContentLoaded', async () => {
     const { ipcRenderer } = require('electron');
+    const { hexToRgb: sharedHexToRgb } = require('./utils');
 
     // ========================================================================
     // NAVEGACIÓN ENTRE SECCIONES
@@ -177,12 +178,7 @@ document.addEventListener('DOMContentLoaded', async () => {
      * @returns {Object} Objeto con propiedades r, g, b
      */
     function hexToRgb(hex) {
-        const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-        return result ? {
-            r: parseInt(result[1], 16),
-            g: parseInt(result[2], 16),
-            b: parseInt(result[3], 16)
-        } : { r: 187, g: 134, b: 252 };
+        return sharedHexToRgb(hex) || { r: 187, g: 134, b: 252 };
     }
 
     // ========================================================================
