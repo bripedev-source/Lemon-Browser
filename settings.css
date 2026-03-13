@@ -15,9 +15,13 @@
     z-index: 1000;
     transition: background 0.2s, transform 0.2s;
     color: white;
+    border: none;
+    padding: 0;
+    outline: none;
 }
 
-#close-btn:hover {
+#close-btn:hover,
+#close-btn:focus-visible {
     background: rgba(255, 0, 0, 0.4);
     transform: rotate(90deg);
 }

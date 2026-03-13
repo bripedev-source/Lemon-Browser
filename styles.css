@@ -149,6 +149,10 @@ input {
     cursor: pointer;
     transition: background 0.2s;
     background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 0;
+    color: inherit;
+    outline: none;
 }
 
 #settings-btn {
@@ -156,7 +160,9 @@ input {
 }
 
 #current-engine-btn:hover,
-#settings-btn:hover {
+#settings-btn:hover,
+#current-engine-btn:focus-visible,
+#settings-btn:focus-visible {
     background: rgba(255, 255, 255, 0.2);
 }
 
@@ -362,9 +368,14 @@ webview {
     cursor: pointer;
     transition: background 0.2s, transform 0.2s;
     background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 0;
+    color: inherit;
+    outline: none;
 }
 
-.win-btn:hover {
+.win-btn:hover,
+.win-btn:focus-visible {
     background: rgba(255, 255, 255, 0.2);
     transform: scale(1.1);
 }
