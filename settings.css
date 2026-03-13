@@ -14,6 +14,8 @@
     cursor: pointer;
     z-index: 1000;
     transition: background 0.2s, transform 0.2s;
+    border: none;
+    padding: 0;
     color: white;
 }
 
@@ -484,4 +486,8 @@ input:checked+.slider:before {
 
 .extension-btn.delete:hover {
     background: rgba(239, 83, 80, 0.2);
+}
+#close-btn:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }

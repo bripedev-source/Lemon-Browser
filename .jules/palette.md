@@ -1,0 +1,3 @@
+## 2026-03-13 - Icon-Only Buttons Keyboard Accessibility
+**Learning:** This app extensively used styled `<div>` tags for icon-only actions (like the settings gear or close button). While `cursor: pointer` makes them clickable with a mouse, `<div>` elements are not natively focusable or interactable with a keyboard without `tabindex` and Javascript `keydown` listeners.
+**Action:** Always use semantic `<button>` tags for interactive UI components rather than styled `<div>`s, and ensure icon-only buttons receive descriptive `aria-label` attributes for screen readers. In the future, check for this pattern when adding new UI buttons in the codebase.
