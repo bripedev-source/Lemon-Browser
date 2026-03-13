@@ -148,7 +148,15 @@ input {
     justify-content: center;
     cursor: pointer;
     transition: background 0.2s;
+    border: none;
+    padding: 0;
     background: rgba(255, 255, 255, 0.1);
+}
+
+#current-engine-btn:focus-visible,
+#settings-btn:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 #settings-btn {
@@ -361,7 +369,14 @@ webview {
     justify-content: center;
     cursor: pointer;
     transition: background 0.2s, transform 0.2s;
+    border: none;
+    padding: 0;
     background: rgba(255, 255, 255, 0.1);
+}
+
+.win-btn:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 .win-btn:hover {
